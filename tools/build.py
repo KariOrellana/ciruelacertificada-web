@@ -155,6 +155,29 @@ document.getElementById("f-dim").onchange=e=>{D=e.target.value;T=null;render()};
 document.getElementById("f-tema").onchange=e=>{T=e.target.value;render()};
 render();
 </script>""".replace('@@DATA@@',json.dumps(DATA,ensure_ascii=False)).replace('@@COL@@',json.dumps(DIM_COLOR,ensure_ascii=False)).replace('@@BG@@',json.dumps(DIM_BG,ensure_ascii=False))
+
+# ================= material de capacitación APL (carpeta material-nuevo/capacitacion-apl/<tema>/) =================
+CAP=[('Subrei','Debida diligencia y conducta empresarial responsable','Presentaciones de la Subsecretaría de Relaciones Económicas Internacionales.'),
+('GRD','Gestión del riesgo de desastres y comunicación del riesgo','Conceptos, presentaciones y material de comunicación del riesgo.'),
+('Agua','Gestión y calidad del agua','Presentaciones sobre gestión y calidad del agua.'),
+('Residuos','Residuos y economía circular',''),
+('Comunidades locales','Relacionamiento con comunidades locales','Guías, ficha y presentación de relacionamiento comunitario.')]
+def captitle(stem): return re.sub(r'\s+',' ',stem.replace('_',' ').replace('IComunicacion','Comunicación')).strip()
+def capsec():
+    src=os.path.join(PDFSRC,'capacitacion-apl'); dst=os.path.join(SITE,'recursos','capacitacion-apl')
+    shutil.rmtree(dst,ignore_errors=True); out=''
+    for folder,title,desc in CAP:
+        fs=sorted(f for f in os.listdir(os.path.join(src,folder)) if not f.startswith('.')) if os.path.isdir(os.path.join(src,folder)) else []
+        if not fs: continue
+        os.makedirs(os.path.join(dst,norm(folder)),exist_ok=True); btns=''
+        for f in fs:
+            stem,ext=os.path.splitext(f); nf=norm(stem)+ext.lower()
+            shutil.copy(os.path.join(src,folder,f),os.path.join(dst,norm(folder),nf))
+            lab={'.pdf':'PDF','.pptx':'PowerPoint'}.get(ext.lower(),ext[1:].upper())
+            btns+=f'<div class="cc-mv"><span class="cc-mvt">{E_(captitle(stem))}</span><span class="cc-btns"><a class="cc-btn cc-btn--sm" href="capacitacion-apl/{norm(folder)}/{nf}" '+('target="_blank" rel="noopener"' if ext.lower()=='.pdf' else 'download')+f'>{lab}</a></span></div>'
+        out+=f'<div class="cc-block"><h3>{E_(title)}</h3>'+(f'<p class="cc-sub">{E_(desc)}</p>' if desc else '')+btns+'</div>'
+    return '<section class="cc-sec"><div class="cc-wrap"><div class="cc-head"><h2>Material de capacitación del APL</h2><p class="cc-sub">Presentaciones y guías de las jornadas de capacitación del Acuerdo de Producción Limpia.</p></div>'+out+'</div></section>'
+body+=capsec()
 page('Recursos',body,'recursos')
 for old in ('recursos-produccion-primaria','recursos-adecuacion-agroindustrial'):
     shutil.rmtree(os.path.join(SITE,old),ignore_errors=True)
