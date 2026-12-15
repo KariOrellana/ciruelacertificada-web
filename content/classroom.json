@@ -1,19 +1,75 @@
 {
  "titulo": "Curso Classroom: uso de la plataforma de certificación",
  "modulos": [
-  {"m": "Módulo 1 · Bienvenida e introducción", "clases": [
-   {"t": "Bienvenida e introducción", "pdf": "m1.pdf", "video": ""}]},
-  {"m": "Módulo 2 · Estándar y modelo de certificación", "clases": [
-   {"t": "Clase 1 · El estándar", "pdf": "m2c1.pdf", "video": ""},
-   {"t": "Clase 2 · Modelo de certificación de adecuación agroindustrial", "pdf": "m2c2.pdf", "video": ""},
-   {"t": "Clase 3 · Modelo de certificación de producción primaria", "pdf": "m2c3.pdf", "video": ""}]},
-  {"m": "Módulo 3 · Inteligencia artificial y agente virtual", "clases": [
-   {"t": "Clase 1 · IA en la agricultura", "pdf": "m3c1.pdf", "video": ""},
-   {"t": "Clase 2 · Agente virtual", "pdf": "m3c2.pdf", "video": ""},
-   {"t": "Clase 3 · Interacción con el agente virtual", "pdf": "m3c3.pdf", "video": ""}]},
-  {"m": "Módulo 4 · Registros y medios de verificación", "clases": [
-   {"t": "Clase 1 · Registros y medios de verificación", "pdf": "m4c1.pdf", "video": ""},
-   {"t": "Clase 2 · Acceso a los registros", "pdf": "m4c2.pdf", "video": ""},
-   {"t": "Clase 3 · Herramientas para registros", "pdf": "m4c3.pdf", "video": ""}]}
+  {
+   "m": "Módulo 1 · Bienvenida e introducción",
+   "clases": [
+    {
+     "t": "Bienvenida e introducción",
+     "pdf": "m1.pdf",
+     "video": "https://youtu.be/5zNzTZwX4Ek"
+    }
+   ]
+  },
+  {
+   "m": "Módulo 2 · Estándar y modelo de certificación",
+   "clases": [
+    {
+     "t": "Clase 1 · El estándar",
+     "pdf": "m2c1.pdf",
+     "video": "https://youtu.be/6LGUXS9Y_bw"
+    },
+    {
+     "t": "Clase 2 · Modelo de certificación de adecuación agroindustrial",
+     "pdf": "m2c2.pdf",
+     "video": "https://youtu.be/EUF75OEHLdA"
+    },
+    {
+     "t": "Clase 3 · Modelo de certificación de producción primaria",
+     "pdf": "m2c3.pdf",
+     "video": "https://youtu.be/HyeDR0ldSho"
+    }
+   ]
+  },
+  {
+   "m": "Módulo 3 · Inteligencia artificial y agente virtual",
+   "clases": [
+    {
+     "t": "Clase 1 · IA en la agricultura",
+     "pdf": "m3c1.pdf",
+     "video": ""
+    },
+    {
+     "t": "Clase 2 · Agente virtual",
+     "pdf": "m3c2.pdf",
+     "video": ""
+    },
+    {
+     "t": "Clase 3 · Interacción con el agente virtual",
+     "pdf": "m3c3.pdf",
+     "video": ""
+    }
+   ]
+  },
+  {
+   "m": "Módulo 4 · Registros y medios de verificación",
+   "clases": [
+    {
+     "t": "Clase 1 · Registros y medios de verificación",
+     "pdf": "m4c1.pdf",
+     "video": ""
+    },
+    {
+     "t": "Clase 2 · Acceso a los registros",
+     "pdf": "m4c2.pdf",
+     "video": "https://youtu.be/yG3MjUnrP2g"
+    },
+    {
+     "t": "Clase 3 · Herramientas para registros",
+     "pdf": "m4c3.pdf",
+     "video": ""
+    }
+   ]
+  }
  ]
 }
