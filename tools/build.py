@@ -177,7 +177,24 @@ def capsec():
             btns+=f'<div class="cc-mv"><span class="cc-mvt">{E_(captitle(stem))}</span><span class="cc-btns"><a class="cc-btn cc-btn--sm" href="capacitacion-apl/{norm(folder)}/{nf}" '+('target="_blank" rel="noopener"' if ext.lower()=='.pdf' else 'download')+f'>{lab}</a></span></div>'
         out+=f'<div class="cc-block"><h3>{E_(title)}</h3>'+(f'<p class="cc-sub">{E_(desc)}</p>' if desc else '')+btns+'</div>'
     return '<section class="cc-sec"><div class="cc-wrap"><div class="cc-head"><h2>Material de capacitación del APL</h2><p class="cc-sub">Presentaciones y guías de las jornadas de capacitación del Acuerdo de Producción Limpia.</p></div>'+out+'</div></section>'
-body+=capsec()
+
+# ================= curso Classroom (content/classroom.json + material-nuevo/classroom/*.pdf; videos = links de YouTube en el json) =================
+def clssec():
+    c=json.load(open(os.path.join(ROOT,'content','classroom.json'),encoding='utf8'))
+    src=os.path.join(PDFSRC,'classroom'); dst=os.path.join(SITE,'recursos','classroom'); os.makedirs(dst,exist_ok=True); out=''
+    for mod in c['modulos']:
+        rows=''
+        for k in mod['clases']:
+            b=''
+            if k.get('video'): b+=f'<a class="cc-btn cc-btn--sm" href="{E_(k["video"])}" target="_blank" rel="noopener">▶ Video</a>'
+            if k.get('pdf'):
+                f=os.path.join(src,k['pdf'])
+                if os.path.exists(f): shutil.copy(f,os.path.join(dst,k['pdf']))
+                b+=f'<a class="cc-btn cc-btn--sm" href="classroom/{k["pdf"]}" target="_blank" rel="noopener">Presentación (PDF)</a>'
+            rows+=f'<div class="cc-mv"><span class="cc-mvt">{E_(k["t"])}</span><span class="cc-btns">{b}</span></div>'
+        out+=f'<div class="cc-block"><h3>{E_(mod["m"])}</h3>{rows}</div>'
+    return f'<section class="cc-sec cc-sec--alt"><div class="cc-wrap"><div class="cc-head"><h2>{E_(c["titulo"])}</h2><p class="cc-sub">Presentaciones y videos de las clases del curso.</p></div>{out}</div></section>'
+body+=capsec()+clssec()
 page('Recursos',body,'recursos')
 for old in ('recursos-produccion-primaria','recursos-adecuacion-agroindustrial'):
     shutil.rmtree(os.path.join(SITE,old),ignore_errors=True)
